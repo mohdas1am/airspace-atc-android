@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030806" />
+  <title>AIRSPACE ATC — Surveillance Workstation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">⌁</div><div><div class="brand-name">AIRSPACE <b>ATC</b></div><div class="brand-sub">LOCAL SURVEILLANCE WORKSTATION</div></div></div>
+      <div class="top-meta"><div class="feed-state"><i id="feedDot"></i><span id="connection">INITIALISING</span></div><div class="clock"><span id="utcClock">UTC --:--:--</span><span id="localClock">LOCAL --:--:--</span></div><button class="top-btn" id="locateBtn" title="Use current location">◎ <span>MY POSITION</span></button><button class="top-btn" id="refreshBtn" title="Refresh aircraft data">↻ <span>UPDATE</span></button><button class="top-btn accent" id="fullscreenBtn" title="Toggle full screen">⛶ <span>FULL SCREEN</span></button></div>
+    </header>
+    <main class="workspace">
+      <aside class="left-panel">
+        <section class="panel-section overview"><div class="section-label">SURVEILLANCE OVERVIEW</div><div class="count-line"><div><div class="aircraft-count" id="aircraftCount">—</div><div class="muted">AIRCRAFT IN RANGE</div></div><span class="range-chip">30 KM</span></div><div class="stat-grid"><div class="stat-box"><b id="avgAltitude">—</b><span>AVG ALT · FT</span></div><div class="stat-box"><b id="avgSpeed">—</b><span>AVG SPEED · KT</span></div></div></section>
+        <section class="panel-section"><div class="section-label">SCOPE CONFIGURATION</div><div class="config-row"><span>Surveillance radius</span><b>30 KM</b></div><div class="config-row"><label for="labelsToggle">Aircraft labels</label><input id="labelsToggle" type="checkbox" checked></div><div class="config-row"><label for="airportsToggle">Airport markers</label><input id="airportsToggle" type="checkbox" checked></div><div class="config-row"><label for="trailsToggle">Aircraft trails</label><input id="trailsToggle" type="checkbox" checked></div><div class="config-row"><label for="soundToggle">Audio alerts</label><input id="soundToggle" type="checkbox"></div><div class="config-row"><span>Data polling</span><b>15 SEC</b></div><div class="config-row"><span>Display refresh</span><b>60 FPS</b></div></section>
+        <section class="panel-section"><div class="section-label">NEARBY AERODROMES</div><div id="airportList" class="airport-list"></div></section>
+        <section class="panel-section system-panel"><div class="section-label">SYSTEM STATUS</div><div id="systemStatus" class="system-status">Waiting for location permission…</div><div class="source-tag">SOURCE / OPENSKY NETWORK</div></section>
+        <div class="disclaimer">ADVISORY DISPLAY ONLY · NOT FOR AIR TRAFFIC CONTROL OR FLIGHT SAFETY DECISIONS.</div>
+      </aside>
+      <section class="radar-area">
+        <div class="radar-topline"><span>PRIMARY SURVEILLANCE RADAR</span><span id="sectorName">BENGALURU SECTOR</span></div>
+        <div class="radar-stage"><div class="radar-frame"><div class="radar-glow"></div><canvas id="radar"></canvas><div class="north-label">N</div><div class="scope-label">RANGE 30 KM</div><div class="sweep-overlay"></div></div></div>
+        <div class="radar-bottomline"><div class="legend"><span><i class="legend-aircraft"></i>AIRCRAFT</span><span><i class="legend-airport"></i>AERODROME</span><span><i class="legend-own"></i>OWN POSITION</span><span><i class="legend-trail"></i>TRACK HISTORY</span></div><div class="coordinates" id="coordinates">13.1986° N / 77.7066° E</div></div>
+      </section>
+      <aside class="right-panel">
+        <section class="panel-section track-heading"><div><div class="section-label">DETECTED TRAFFIC</div><div class="muted">SORTED BY ALTITUDE</div></div><span class="track-count" id="trackCount">00 TRACKS</span></section>
+        <div id="flightList" class="flight-list"><div class="empty-state">Awaiting surveillance data…</div></div>
+        <section class="inspector" id="inspector"><div class="inspector-empty"><div class="inspector-symbol">✈</div><div class="section-label">FLIGHT INSPECTOR</div><p>Select an aircraft track to inspect available telemetry.</p></div></section>
+      </aside>
+    </main>
+    <footer class="footer"><span><i class="footer-dot"></i> SYSTEM NOMINAL</span><span id="lastUpdate">LAST UPDATE / WAITING</span><span>ADS-B STATE VECTORS · OPEN DATA</span></footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
